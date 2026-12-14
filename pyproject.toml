@@ -1,17 +1,27 @@
 [project]
-name = "sync_hardcover_to_grimmory"
+name = "sync-hardcover-to-grimmory"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-  { name = "halkeye", email = "python@gavinmogan.com" }
+    { name = "Gavin Mogan", email = "git@gavinmogan.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "gql[requests]>=4.4.0",
+    "requests>=2.34.2",
+    "requests-toolbelt>=1.0.0",
+]
+
+[project.scripts]
+sync-hardcover-to-grimmory = "sync_hardcover_to_grimmory:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 [tool.ruff]
-line-length = 100
+line-length = 120
+
+[tool.pylint.messages_control]
+disable = ["C0114","C0116","C0115"]
