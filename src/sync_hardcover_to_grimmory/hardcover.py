@@ -1,8 +1,16 @@
+from dataclasses import dataclass
+
 from gql import Client, gql
 from gql.transport.requests import RequestsHTTPTransport
 
 from .enums import ReadingStatus
 
+
+@dataclass
+class Book:
+    slug: str
+    rating: int | None
+    status: ReadingStatus
 
 class Hardcover:
     __access_token: str
@@ -43,6 +51,7 @@ class Hardcover:
                         slug
                     }
                     status_id
+                    rating
                 }
             }
         """,
@@ -66,6 +75,10 @@ class Hardcover:
                 if status == ReadingStatus.UNSET:
                     continue
 
-                books_by_slug[slug] = status
+                books_by_slug[slug] = Book(
+                        slug=book["book"]["slug"],
+                        rating=book.get("rating"),
+                        status=status
+                        )
 
         return books_by_slug

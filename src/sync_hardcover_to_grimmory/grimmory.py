@@ -39,8 +39,6 @@ class Grimmory:
 
         body = {"bookIds": [book_id], "status": status.grimmory_value}
 
-        print(json.dumps(body, indent=2))
-
         response = requests.post(
             f"{self._base_url}/api/v1/books/status",
             timeout=10,
@@ -48,5 +46,14 @@ class Grimmory:
             headers={"Authorization": f"Bearer {self._access_token}"},
         )
         response.raise_for_status()
-        print(response.json())
-        return
+
+    def update_rating(self, book_id: int, rating: int) -> None:
+        body = {"ids": [book_id], "rating": rating}
+
+        response = requests.put(
+            f"{self._base_url}/api/v1/books/personal-rating",
+            timeout=10,
+            json=body,
+            headers={"Authorization": f"Bearer {self._access_token}"},
+        )
+        response.raise_for_status()
