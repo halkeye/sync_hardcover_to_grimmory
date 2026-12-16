@@ -100,12 +100,13 @@ class Cli:
             grimmory_status = ReadingStatus.by_grimmory(book.get("readStatus"))
             hardcover_book = hardcover_books[hardcover_id]
 
-            if grimmory_status != hardcover_book.status:
+            if grimmory_status == ReadingStatus.UNSET:
                 if args.verbose:
                     print("book", book["metadata"]["title"], "old status", grimmory_status, "hardcover status", hardcover_book.status)
                 grimmory.update_status(book["id"], hardcover_books[hardcover_id].status)
-            elif args.verbose:
-                print("book", book["metadata"]["title"], "already", grimmory_status)
+            elif grimmory_status != hardcover_book.status:
+                if args.verbose:
+                    print("book", book["metadata"]["title"], "already", grimmory_status)
 
             if hardcover_book.rating is not None:
                 if args.verbose:
