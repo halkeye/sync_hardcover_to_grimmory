@@ -101,11 +101,13 @@ class Cli:
             hardcover_book = hardcover_books[hardcover_id]
 
             if grimmory_status != hardcover_book.status:
-                print("book", book["metadata"]["title"], "old status", grimmory_status, "hardcover status", hardcover_book.status)
-                grimmory.update_status(book["id"], hardcover_books[hardcover_id])
-            else:
+                if args.verbose:
+                    print("book", book["metadata"]["title"], "old status", grimmory_status, "hardcover status", hardcover_book.status)
+                grimmory.update_status(book["id"], hardcover_books[hardcover_id].status)
+            elif args.verbose:
                 print("book", book["metadata"]["title"], "already", grimmory_status)
 
             if hardcover_book.rating is not None:
-                print("setting rating for book", book["metadata"]["title"], "to", hardcover_book.rating)
+                if args.verbose:
+                    print("setting rating for book", book["metadata"]["title"], "to", hardcover_book.rating)
                 grimmory.update_rating(book["id"], hardcover_book.rating)
